@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}rescEU-Kit | Resiliencia Humanitaria{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+    <header class="site-header" role="banner">
+        <div class="container header-inner">
+            <h1 class="brand">rescEU-Kit</h1>
+            <nav aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li><a href="#calculadora">Calculadora 72h</a></li>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#carrito">Carrito</a></li>
+                </ul>
+            </nav>
+            <button
+                type="button"
+                id="btn-alto-contraste"
+                class="btn-contrast"
+                aria-pressed="false"
+            >
+                Alto Contraste
+            </button>
+        </div>
+    </header>
+
+    <main id="contenido-principal" class="container" tabindex="-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <p>rescEU-Kit — Plataforma de Comercio Electrónico y Resiliencia Humanitaria (IFCD0210)</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/calculadora.js') }}" defer></script>
+</body>
+</html>

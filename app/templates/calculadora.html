@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Calculadora 72h | rescEU-Kit{% endblock %}
+
+{% block content %}
+<section id="calculadora" aria-labelledby="titulo-calculadora" class="card">
+    <h2 id="titulo-calculadora">Calculadora de Necesidades 72h</h2>
+    <p>
+        Calcula los suministros mínimos recomendados de agua potable y raciones calóricas
+        para tu unidad familiar durante una emergencia.
+    </p>
+
+    <form id="form-calculadora" novalidate>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="adultos">Adultos</label>
+                <input type="number" id="adultos" name="adultos" min="0" value="2" required>
+            </div>
+
+            <div class="form-group">
+                <label for="ninos">Niños</label>
+                <input type="number" id="ninos" name="ninos" min="0" value="0" required>
+            </div>
+
+            <div class="form-group">
+                <label for="ancianos">Ancianos</label>
+                <input type="number" id="ancianos" name="ancianos" min="0" value="0" required>
+            </div>
+
+            <div class="form-group">
+                <label for="dias">Días de autonomía (72h = 3 días)</label>
+                <input type="number" id="dias" name="dias" min="1" value="3" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Calcular suministros</button>
+    </form>
+
+    <div id="resultado-calculadora" class="resultado" aria-live="polite" hidden>
+        <h3>Resultado estimado</h3>
+        <p>Personas totales: <strong id="res-personas">0</strong></p>
+        <p>Agua potable necesaria: <strong id="res-agua">0</strong> litros</p>
+        <p>Raciones calóricas necesarias: <strong id="res-calorias">0</strong> kcal</p>
+    </div>
+</section>
+{% endblock %}
