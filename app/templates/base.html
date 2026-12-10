@@ -14,9 +14,15 @@
             <h1 class="brand">rescEU-Kit</h1>
             <nav aria-label="Navegación principal">
                 <ul class="nav-list">
-                    <li><a href="#calculadora">Calculadora 72h</a></li>
-                    <li><a href="#catalogo">Catálogo</a></li>
-                    <li><a href="#carrito">Carrito</a></li>
+                    <li><a href="/">Calculadora 72h</a></li>
+                    <li><a href="/catalogo">Catálogo</a></li>
+                    <li><a href="/carrito">Carrito</a></li>
+                    {% if session.get("hogar") %}
+                    <li><a href="/logout">Salir ({{ session["hogar"]["email"] }})</a></li>
+                    {% else %}
+                    <li><a href="/login">Entrar</a></li>
+                    <li><a href="/registro">Registro</a></li>
+                    {% endif %}
                 </ul>
             </nav>
             <button

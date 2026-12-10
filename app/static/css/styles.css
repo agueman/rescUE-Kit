@@ -134,3 +134,39 @@ body {
     color: var(--muted-color);
     font-size: 0.9rem;
 }
+
+.filter-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.btn-filter {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--primary-color);
+    border-radius: 4px;
+    background-color: #dbeafe;
+    color: var(--primary-color);
+}
+
+.btn-filter.active {
+    background-color: var(--primary-color);
+    color: var(--primary-text);
+    border-color: var(--primary-color);
+}
+
+body.high-contrast .btn-filter {
+    background-color: #1f2937;
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+body.high-contrast .btn-filter.active {
+    background-color: var(--primary-color);
+    color: var(--primary-text);
+}

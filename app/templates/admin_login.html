@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Acceso Protección Civil | rescEU-Kit{% endblock %}
+
+{% block content %}
+<section aria-labelledby="titulo-login" class="card" style="max-width: 440px; margin: 1.5rem auto;">
+    <h2 id="titulo-login">Acceso Protección Civil (ERCC)</h2>
+    <p>Introduce la clave institucional para gestionar las Alertas Rojas.</p>
+
+    {% if error %}
+    <div role="alert" class="resultado" style="border-color: #dc2626; color: #b91c1c; margin-bottom: 1rem;">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form action="/admin/login" method="POST">
+        <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="password">Clave de acceso</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn-primary">Entrar</button>
+    </form>
+</section>
+{% endblock %}

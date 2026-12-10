@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogo | rescEU-Kit{% endblock %}
+
+{% block content %}
+<section id="catalogo" aria-labelledby="titulo-catalogo" class="card">
+    <h2 id="titulo-catalogo">Catálogo Segmentado de Kits</h2>
+
+    <nav aria-label="Filtro de categorías" class="filter-nav">
+        <a
+            href="/catalogo"
+            class="btn-filter {% if not categoria_activa %}active{% endif %}"
+        >
+            Todas
+        </a>
+        {% for cat in categorias %}
+        <a
+            href="/catalogo?categoria={{ cat | urlencode }}"
+            class="btn-filter {% if categoria_activa == cat %}active{% endif %}"
+        >
+            {{ cat }}
+        </a>
+        {% endfor %}
+    </nav>
+
+    {% if error_catalogo %}
+    <div role="alert" class="resultado" style="border-color: #dc2626; color: #b91c1c; margin-bottom: 1rem;">
+        {{ error_catalogo }}
+    </div>
+    {% endif %}
+
+    <div class="form-grid">
+        {% for prod in productos %}
+        <article class="card" style="margin-top: 0;">
+            <h3>{{ prod.nombre }}</h3>
+            <p><small>{{ prod.categoria }}</small></p>
+            <p>{{ prod.descripcion }}</p>
+            <p><strong>{{ "%.2f"|format(prod.precio) }} €</strong> · Stock: {{ prod.stock }}</p>
+            <form action="/carrito/agregar-sku" method="POST" style="margin-top: 0.75rem;">
+                <input type="hidden" name="sku" value="{{ prod.sku }}">
+                <input type="hidden" name="categoria_filtro" value="{{ categoria_activa }}">
+                <div class="form-group" style="margin-bottom: 0.5rem;">
+                    <label for="cant-{{ prod.sku }}">Cantidad</label>
+                    <input type="number" id="cant-{{ prod.sku }}" name="cantidad" min="1" value="1" required>
+                </div>
+                <button type="submit" class="btn-primary">Añadir al carrito</button>
+            </form>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

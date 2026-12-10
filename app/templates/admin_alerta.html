@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Protección Civil | Alerta Roja{% endblock %}
+
+{% block content %}
+<section aria-labelledby="titulo-alerta" class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 id="titulo-alerta">Panel de Protección Civil — Alerta Roja</h2>
+        <a href="/admin/logout" class="btn-filter">Cerrar sesión</a>
+    </div>
+    <p>
+        Activa o desactiva el bloqueo de stock por código postal o a nivel
+        <strong>NACIONAL</strong> ante catástrofes declaradas.
+    </p>
+
+    <form action="/admin/alerta-roja" method="POST" style="margin-bottom: 1.5rem;">
+        <input type="hidden" name="accion" value="activar">
+        <div class="form-group" style="max-width: 300px; margin-bottom: 1rem;">
+            <label for="codigo_postal">Código postal o NACIONAL</label>
+            <input type="text" id="codigo_postal" name="codigo_postal" value="NACIONAL" required>
+        </div>
+        <button type="submit" class="btn-primary">Activar Alerta Roja</button>
+    </form>
+
+    <h3>Alertas activas actualmente</h3>
+    {% if alertas_activas %}
+    <ul>
+        {% for cp in alertas_activas %}
+        <li style="margin-bottom: 0.5rem;">
+            <strong>{{ cp }}</strong>
+            <form action="/admin/alerta-roja" method="POST" style="display: inline; margin-left: 0.5rem;">
+                <input type="hidden" name="accion" value="desactivar">
+                <input type="hidden" name="codigo_postal" value="{{ cp }}">
+                <button type="submit" class="btn-filter">Desactivar</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No hay ninguna Alerta Roja activa. Operación normal.</p>
+    {% endif %}
+</section>
+{% endblock %}

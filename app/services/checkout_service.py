@@ -3,8 +3,11 @@
 from typing import Dict, List
 
 from app.exceptions import AlertaRojaActivaError, StockInsuficienteError
+from app.logger import get_logger
 from app.services.alerta_service import AlertaRojaService
 from app.services.catalogo_service import CatalogoService
+
+_logger = get_logger("resceu_kit.checkout")
 
 
 class CheckoutService:
@@ -29,6 +32,7 @@ class CheckoutService:
             Importe total del pedido confirmado.
         """
         if self._alerta.esta_activa():
+            _logger.warning("Checkout bloqueado: Alerta Roja activa.")
             raise AlertaRojaActivaError(
                 "Compra bloqueada: Alerta Roja de Protección Civil activa."
             )
@@ -40,6 +44,11 @@ class CheckoutService:
             producto = productos_por_id.get(item["producto_id"])
             cantidad = item["cantidad"]
             if producto is None or not producto.hay_stock(cantidad):
+                _logger.warning(
+                    "Stock insuficiente para producto_id=%s (solicitado=%s).",
+                    item["producto_id"],
+                    cantidad,
+                )
                 raise StockInsuficienteError(
                     f"Stock insuficiente para el producto {item['producto_id']}."
                 )
@@ -49,4 +58,6 @@ class CheckoutService:
             producto = productos_por_id[item["producto_id"]]
             producto.stock -= item["cantidad"]
 
-        return round(total, 2)
+        total_redondeado = round(total, 2)
+        _logger.info("Pedido confirmado correctamente. Total=%.2f EUR.", total_redondeado)
+        return total_redondeado
