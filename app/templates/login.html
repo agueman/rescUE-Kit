@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar Sesión | rescEU-Kit{% endblock %}
+
+{% block content %}
+<section aria-labelledby="titulo-login-hogar" class="card" style="max-width: 440px; margin: 1.5rem auto;">
+    <h2 id="titulo-login-hogar">Iniciar Sesión (Hogar)</h2>
+
+    {% if error %}
+    <div role="alert" class="resultado" style="border-color: #dc2626; color: #b91c1c; margin-bottom: 1rem;">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form action="/login" method="POST">
+        <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn-primary">Entrar</button>
+    </form>
+    <p style="margin-top: 1rem;">
+        ¿No tienes cuenta? <a href="/registro">Registra tu hogar aquí</a>.
+    </p>
+</section>
+{% endblock %}

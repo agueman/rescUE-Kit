@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Carrito | rescEU-Kit{% endblock %}
+
+{% block content %}
+<section id="carrito" aria-labelledby="titulo-carrito" class="card">
+    <h2 id="titulo-carrito">Carrito de Compra</h2>
+
+    {% if error_checkout %}
+    <div role="alert" class="resultado" style="border-color: #dc2626; color: #b91c1c; margin-bottom: 1rem;">
+        <strong>No se pudo completar el pedido:</strong> {{ error_checkout }}
+    </div>
+    {% endif %}
+
+    {% if items %}
+    <div class="form-grid">
+        {% for item in items %}
+        <article class="card" style="margin-top: 0;">
+            <h3>{{ item.nombre }}</h3>
+            <p><small>SKU: {{ item.sku }}</small></p>
+            <p>Cantidad: <strong>{{ item.cantidad }}</strong></p>
+            <p>Subtotal: <strong>{{ "%.2f"|format(item.subtotal) }} €</strong></p>
+        </article>
+        {% endfor %}
+    </div>
+    <p style="margin-top: 1rem; font-size: 1.1rem;">
+        Total del carrito: <strong>{{ "%.2f"|format(total) }} €</strong>
+    </p>
+    <form action="/checkout" method="POST" style="margin-top: 1rem;">
+        <div class="form-group" style="max-width: 220px; margin-bottom: 0.75rem;">
+            <label for="checkout-cp">Código postal de envío</label>
+            <input type="text" id="checkout-cp" name="codigo_postal" value="{{ codigo_postal or '28001' }}" required>
+        </div>
+        <button type="submit" class="btn-primary">Confirmar pedido</button>
+    </form>
+    {% else %}
+    <p>Tu carrito está vacío. Usa la <a href="/">Calculadora 72h</a> para añadir los kits recomendados.</p>
+    {% endif %}
+</section>
+{% endblock %}
