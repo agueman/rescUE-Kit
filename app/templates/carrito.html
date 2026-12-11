@@ -20,6 +20,10 @@
             <p><small>SKU: {{ item.sku }}</small></p>
             <p>Cantidad: <strong>{{ item.cantidad }}</strong></p>
             <p>Subtotal: <strong>{{ "%.2f"|format(item.subtotal) }} €</strong></p>
+            <form action="/carrito/eliminar-sku" method="POST">
+                <input type="hidden" name="sku" value="{{ item.sku }}">
+                <button type="submit" class="btn-primary">Eliminar producto</button>
+            </form>
         </article>
         {% endfor %}
     </div>
