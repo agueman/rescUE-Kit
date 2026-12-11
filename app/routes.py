@@ -209,6 +209,18 @@ def agregar_sku_al_carrito():
     return redirect(url_for("main.carrito"))
 
 
+@main_bp.route("/carrito/eliminar-sku", methods=["POST"])
+def eliminar_sku_del_carrito():
+    """Elimina por completo un producto del carrito."""
+    if not session.get("hogar"):
+        return redirect(url_for("main.login"))
+
+    sku = request.form.get("sku", "").strip()
+    carrito_actual = session.get("carrito", [])
+    session["carrito"] = [item for item in carrito_actual if item["sku"] != sku]
+    return redirect(url_for("main.carrito"))
+
+
 @main_bp.route("/checkout", methods=["POST"])
 def checkout():
     """Comprueba stock y Alerta Roja en SQLite, descuenta stock y confirma el pedido."""

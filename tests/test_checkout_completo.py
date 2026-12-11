@@ -47,6 +47,39 @@ def test_carrito_y_checkout_requieren_login(client):
     assert "/login" in res_checkout.headers["Location"]
 
 
+def test_eliminar_producto_del_carrito(client_logueado):
+    """Elimina el producto indicado sin modificar los demás productos."""
+    with client_logueado.session_transaction() as sess:
+        sess["carrito"] = [
+            {
+                "sku": "KIT-72H-ADULTO",
+                "nombre": "Kit Adulto",
+                "cantidad": 2,
+                "precio": 9.95,
+                "subtotal": 19.90,
+            },
+            {
+                "sku": "KIT-MED-TRAUMA",
+                "nombre": "Botiquín Trauma",
+                "cantidad": 1,
+                "precio": 64.50,
+                "subtotal": 64.50,
+            },
+        ]
+
+    response = client_logueado.post(
+        "/carrito/eliminar-sku",
+        data={"sku": "KIT-72H-ADULTO"},
+        follow_redirects=True,
+    )
+
+    assert response.status_code == 200
+    assert b"Kit Adulto" not in response.data
+    assert b"Botiqu" in response.data
+    with client_logueado.session_transaction() as sess:
+        assert [item["sku"] for item in sess["carrito"]] == ["KIT-MED-TRAUMA"]
+
+
 def test_checkout_guarda_el_id_del_hogar(client, database):
     """Comprueba que el pedido queda asociado al hogar autenticado."""
     db = database
@@ -143,6 +176,7 @@ def test_checkout_un_producto_de_cada_categoria_en_mismo_pedido(
     res_checkout = client_logueado.post("/checkout", data={"codigo_postal": "08001"})
     assert res_checkout.status_code == 200
     assert b"Pedido Confirmado" in res_checkout.data
+    assert b"SQLite" not in res_checkout.data
     assert b"Descargar Ficha de Resiliencia PDF" in res_checkout.data
 
     for sku in skus:
